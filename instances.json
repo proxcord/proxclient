@@ -1,0 +1,45 @@
+{
+  "instances": [
+    {
+      "id": "default",
+      "name": "Default Spacebar",
+      "url": "http://localhost:3001",
+      "enabled": true,
+      "region": "EU",
+      "description": "Default upstream Spacebar instance",
+      "features": ["api", "gateway", "cdn"]
+    },
+    {
+      "id": "local",
+      "name": "Local Development",
+      "url": "http://localhost:3001",
+      "enabled": false,
+      "region": "local",
+      "description": "Local Spacebar instance for development",
+      "features": ["api", "gateway", "cdn"]
+    },
+    {
+      "id": "backup",
+      "name": "Backup Instance",
+      "url": "http://backup.example.com:3001",
+      "enabled": false,
+      "region": "US",
+      "description": "Fallback backup instance",
+      "features": ["api", "gateway"]
+    }
+  ],
+  "routing": {
+    "strategy": "round-robin",
+    "healthCheck": {
+      "enabled": true,
+      "interval": 30000,
+      "timeout": 5000
+    },
+    "fallback": "default"
+  },
+  "selection": {
+    "header": "X-Instance-ID",
+    "cookie": "spacebar_instance",
+    "queryParam": "instance"
+  }
+}

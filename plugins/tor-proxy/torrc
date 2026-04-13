@@ -1,0 +1,25 @@
+# SpaceProx Tor Configuration
+# Auto-generated secure defaults
+
+# SOCKS5 proxy (localhost only)
+SocksPort 127.0.0.1:9050
+SocksPolicy accept 127.0.0.1
+SocksPolicy reject *
+
+# Control port with cookie auth
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+CookieAuthFile /home/linux/spaceprox/plugins/tor-proxy/tor_auth_cookie
+
+# Security hardening
+DisableDebuggerAttachment 1
+StrictNodes 1
+Sandbox 1
+
+# Data directory
+DataDirectory /home/linux/spaceprox/plugins/tor-proxy/tor_data
+
+# Logging
+Log notice file /home/linux/spaceprox/plugins/tor-proxy/tor.log
+
+# Hidden services are configured below or via API
